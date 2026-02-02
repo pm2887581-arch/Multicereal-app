@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cereal Sales - PWA Prototype</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/src/style.css">
+    <script src="https://unpkg.com/pouchdb@7.3.0/dist/pouchdb.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  </head>
+  <body>
+    <!-- Master password setup modal (shown once on first load) -->
+    <div id="masterPasswordModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2>Secure Your Profile</h2>
+        <p>Create a master password to encrypt your saved shop credentials. This password is stored locally only.</p>
+        <input id="masterPassword1" type="password" placeholder="Enter master password" />
+        <input id="masterPassword2" type="password" placeholder="Confirm password" />
+        <button id="setMasterPasswordBtn" class="btn-primary">Set Password</button>
+        <button id="skipMasterPasswordBtn" class="btn-secondary">Skip for now</button>
+      </div>
+    </div>
+
+    <!-- Saved profiles selector (shown after master password setup) -->
+    <div id="savedProfilesModal" class="modal-overlay">
+      <div class="modal-content">
+        <h2>Your Shops</h2>
+        <p>Select a saved shop profile or add a new one.</p>
+        <div id="profilesList"></div>
+        <button id="newShopBtn" class="btn-primary">+ Add New Shop</button>
+      </div>
+    </div>
+
+    <main>
+      <h1>Cereal Sales — Prototype</h1>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard">
+        <h2>📊 Sales Dashboard</h2>
+        <div class="dashboard-controls">
+          <button class="tab-btn active" data-period="today">Today</button>
+          <button class="tab-btn" data-period="week">This Week</button>
+          <button class="tab-btn" data-period="month">This Month</button>
+          <button class="tab-btn" data-period="year">This Year</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Sales</div>
+            <div class="stat-value" id="totalSales">0</div>
+            <div class="stat-unit">units</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="totalRevenue">$0.00</div>
+            <div class="stat-unit">USD</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Profit</div>
+            <div class="stat-value" id="totalProfit">$0.00</div>
+            <div class="stat-unit">USD</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Profit Margin</div>
+            <div class="stat-value" id="profitMargin">0%</div>
+            <div class="stat-unit">percentage</div>
+          </div>
+        </div>
+
+        <div class="sales-breakdown">
+          <h3>Sales by Product</h3>
+          <table class="sales-table">
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Cost (Unit)</th>
+                <th>Date</th>
+                <th>Quantity</th>
+                <th>Profit</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody">
+            </tbody>
+          </table>
+        </div>
+
+        <button id="exportDashboard" class="export-btn">📥 Export to CSV</button>
+      </section>
+
+      <section id="products">
+        <h2>Products</h2>
+        <input id="productName" placeholder="Product name" />
+        <input id="productPrice" type="number" placeholder="Price (USD)" step="0.01" min="0" />
+        <input id="productCost" type="number" placeholder="Cost (USD)" step="0.01" min="0" />
+        <button id="addProduct">Add product</button>
+        <ul id="productList"></ul>
+      </section>
+
+      <section id="sales">
+        <h2>Record Sale</h2>
+        <select id="productSelect"></select>
+        <input id="qty" type="number" value="1" min="1" />
+        <button id="recordSale">Record sale</button>
+        <ul id="salesList"></ul>
+      </section>
+
+      <section id="sync">
+        <h2>Shop Login</h2>
+        <input id="remoteUrl" placeholder="Proxy server base URL (e.g., http://localhost:4000)" />
+        <input id="shopId" placeholder="Shop ID" />
+        <input id="username" placeholder="Username" />
+        <input id="password" placeholder="Password" type="password" />
+        <label><input id="saveCreds" type="checkbox" /> Save profile locally</label>
+        <div class="button-group">
+          <button id="loginBtn">Login</button>
+          <button id="startSync">Sync Now</button>
+        </div>
+        <div id="shopStatus">No shop selected</div>
+        <div id="syncStatus">Not syncing</div>
+      </section>
+
+    </main>
+
+    <script src="/src/crypto.js"></script>
+    <script src="/src/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js');
+      }
+    </script>
+  </body>
+</html>

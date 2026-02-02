@@ -1,0 +1,53 @@
+{
+  "name": "cereal-sales-management-system",
+  "version": "2.0.0",
+  "description": "Enterprise cereal sales management system with farmer intake, inventory, and M-Pesa payments",
+  "private": true,
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "NODE_ENV=development nodemon server/app.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:e2e": "cypress run",
+    "test:e2e:open": "cypress open",
+    "db:init": "node scripts/init-db.js",
+    "db:backup": "bash scripts/backup-db.sh",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "seed": "node scripts/seed-data.js"
+  },
+  "engines": {
+    "node": ">=14",
+    "npm": ">=6"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.1.2",
+    "pg": "^8.11.3",
+    "twilio": "^4.10.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.2",
+    "eslint": "^8.53.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "cereal",
+    "sales",
+    "inventory",
+    "farmer",
+    "M-Pesa",
+    "POS",
+    "agriculture"
+  ],
+  "author": "Multi Cereal Sales",
+  "license": "Proprietary"
+}
